@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- Copyright (c) 2026 RJ Game Store. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | RJ Game Store</title>
+  <style>
+/* Copyright (c) 2026 RJ Game Store. All rights reserved. */
+:root{--bg:#07040f;--panel:#130c26cc;--cyan:#00f0ff;--pink:#ff2bd6;--yellow:#fcee0a;--text:#e9e6ff;--muted:#9a8fc4}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-50% -20% 0;z-index:-2;background:linear-gradient(#00f0ff22 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ff2bd622 1px,transparent 1px) 0 0/40px 40px;animation:grid 6s linear infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#ff2bd633,transparent 45%),radial-gradient(circle at 85% 80%,#00f0ff33,transparent 45%);animation:glow 8s ease-in-out infinite alternate}
+body.locked{overflow:hidden}
+header{text-align:center;padding:28px 16px 12px}
+.logo{font-size:clamp(1.8rem,8vw,3.6rem);font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yellow),var(--cyan));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite;filter:drop-shadow(0 0 12px #ff2bd699)}
+.sub{color:var(--muted);letter-spacing:2px;margin:6px 0 16px}
+a{color:var(--cyan)}
+main{max-width:960px;margin:auto;padding:12px 16px}
+input,select,textarea{width:100%;background:#0b0718;color:var(--text);border:1px solid #00f0ff66;border-radius:6px;padding:12px;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 14px #ff2bd677}
+textarea{font-family:ui-monospace,monospace;font-size:13px;resize:vertical}
+#search{max-width:460px}
+label{display:block;margin:14px 0 6px;color:var(--cyan);font-weight:600}
+.btn{background:linear-gradient(90deg,var(--cyan),var(--pink));color:#07040f;border:0;border-radius:4px;padding:12px 22px;font-weight:800;cursor:pointer;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);margin-top:12px}
+.btn:hover{filter:brightness(1.2)}
+.btn:disabled{opacity:.5}
+.btn.small{padding:8px 12px;font-size:.75rem;margin:0}
+.btn.ghost{background:#241a44;color:var(--text)}
+.btn.danger{background:linear-gradient(90deg,#ff3b5c,var(--pink))}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.chip{background:#130c26;color:var(--text);border:1px solid #ff2bd677;border-radius:20px;padding:8px 16px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--pink);color:#07040f;font-weight:700;box-shadow:0 0 14px var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.card{position:relative;background:var(--panel);border:1px solid #00f0ff55;border-radius:14px;padding:10px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;animation:rise .5s both;transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.03);border-color:var(--pink);box-shadow:0 0 22px #ff2bd6aa}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.card .name{font-weight:800;text-align:center;text-shadow:0 0 8px var(--cyan);overflow-wrap:anywhere}
+.tag{font-size:.7rem;color:var(--yellow);text-transform:uppercase;letter-spacing:1px}
+.panel{background:var(--panel);border:1px solid #00f0ff55;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 0 18px #00f0ff22}
+.panel h2{color:var(--pink);margin-bottom:10px;overflow-wrap:anywhere}
+.narrow{max-width:380px;margin:auto}
+.narrow input,#nameForm input{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats .panel{text-align:center;color:var(--muted);padding:12px}
+.stats b{display:block;font-size:1.8rem;color:var(--yellow);text-shadow:0 0 10px var(--yellow)}
+.preview{width:110px;height:110px;border-radius:12px;margin-top:10px;border:2px solid var(--cyan);display:block}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff18;width:100%}
+.row img{width:48px;height:48px;border-radius:8px}
+.grow{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.grow small{display:block;color:var(--muted)}
+button.row{background:none;border-width:0 0 1px;color:var(--text);cursor:pointer;font-size:1rem}
+.scroll{max-height:70vh;overflow:auto}
+dt{color:var(--cyan);font-size:.8rem;margin-top:10px}
+dd{overflow-wrap:anywhere}
+.overlay{position:fixed;inset:0;z-index:10;background:#05020c;display:flex;flex-direction:column}
+.center-box{align-items:center;justify-content:center;padding:16px}
+.center-box .panel{width:100%;max-width:420px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:2px solid var(--pink)}
+#stage{position:relative;flex:1;background:#000}
+#frame{width:100%;height:100%;border:0;display:block;background:#000}
+#loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);color:var(--cyan);letter-spacing:4px}
+.spinner{width:70px;height:70px;border-radius:50%;border:5px solid transparent;border-top-color:var(--cyan);border-bottom-color:var(--pink);animation:spin 1s linear infinite}
+.note{border:1px dashed var(--yellow);color:var(--yellow);border-radius:8px;padding:12px;margin-bottom:16px}
+.muted{color:var(--muted)}
+.center{text-align:center;padding:30px}
+footer{text-align:center;padding:30px 16px;font-size:.8rem}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:#00f0ff;color:#07040f;padding:12px 20px;border-radius:8px;font-weight:700;z-index:20;transition:transform .3s,visibility .3s;visibility:hidden;max-width:90vw}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#toast.bad{background:#ff3b5c;color:#fff}
+@keyframes grid{to{transform:translateY(40px)}}
+@keyframes glow{to{opacity:.5}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <header>
+    <h1 class="logo" data-text="ADMIN PANEL">ADMIN PANEL</h1>
+    <p><a href="index.html">Store e jan</a> <button id="logout" class="btn small ghost" hidden>Logout</button></p>
+  </header>
+  <main>
+    <p id="demoNote" class="note" hidden>DEMO MODE: data shudhu ei browser e thakbe ar password nai. Sobar jonno live korte README dekhe Supabase connect korun.</p>
+
+    <section id="loginBox" hidden>
+      <form id="loginForm" class="panel narrow">
+        <h2>Admin Login</h2>
+        <input id="email" type="email" placeholder="Email" required autocomplete="username">
+        <input id="pass" type="password" placeholder="Password" required autocomplete="current-password">
+        <button class="btn">Login</button>
+      </form>
+    </section>
+
+    <div id="dash" hidden>
+      <div class="stats">
+        <div class="panel"><b id="gameCount">0</b>Games</div>
+        <div class="panel"><b id="visitCount">0</b>Visits</div>
+        <div class="panel"><b id="countryCount">0</b>Countries</div>
+      </div>
+
+      <form id="form" class="panel">
+        <h2 id="formTitle">Notun Game</h2>
+        <label for="gname">Game name</label>
+        <input id="gname" maxlength="60" required>
+
+        <label for="iconFile">Thumbnail icon</label>
+        <input id="iconFile" type="file" accept="image/*">
+        <img id="preview" class="preview" alt="Icon preview" hidden>
+
+        <label for="catSelect">Category</label>
+        <select id="catSelect">
+          <option>Action</option><option>Arcade</option><option>Puzzle</option><option>Racing</option>
+          <option>Sports</option><option>Adventure</option><option>Shooting</option><option>Casual</option>
+          <option value="__new">+ Notun category</option>
+        </select>
+        <input id="catNew" maxlength="30" placeholder="Notun category name" hidden>
+
+        <label for="code">Game code (HTML + CSS + JS ek file e)</label>
+        <textarea id="code" rows="12" spellcheck="false" placeholder="<!doctype html> ..." required></textarea>
+        <label for="codeFile">Athoba .html file attach korun</label>
+        <input id="codeFile" type="file" accept=".html,.htm,text/html">
+
+        <button id="postBtn" class="btn">Post</button>
+        <button type="button" id="cancel" class="btn ghost" hidden>Cancel</button>
+      </form>
+
+      <section class="panel">
+        <h2>Posted Games</h2>
+        <div id="gameList"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Visitors</h2>
+        <p><button id="refresh" class="btn small">Refresh</button> <button id="clearLogs" class="btn small danger">Clear logs</button></p>
+        <div id="visitList" class="scroll"></div>
+      </section>
+    </div>
+  </main>
+  <footer><p>&copy; 2026 RJ Game Store. All rights reserved.</p></footer>
+
+  <div id="details" class="overlay center-box" hidden>
+    <div class="panel scroll">
+      <h2>Visitor Info</h2>
+      <dl id="detailList"></dl>
+      <button id="closeDetails" class="btn">Close</button>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+
+  <script src="db.js"></script>
+  <script>
+/* RJ Game Store - Copyright (c) 2026 RJ Game Store. All rights reserved. */
+(function () {
+  const $ = s => document.querySelector(s);
+  let editId = null, icon = "";
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function toast(msg, bad) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.className = "show" + (bad ? " bad" : "");
+    clearTimeout(t._h);
+    t._h = setTimeout(() => (t.className = ""), 3500);
+  }
+  const fail = e => { toast(e.message, true); if (!DB.loggedIn()) show(); };
+
+  function show() {
+    const ok = DB.loggedIn();
+    $("#loginBox").hidden = ok;
+    $("#dash").hidden = !ok;
+    $("#logout").hidden = !ok || DB.demo;
+    if (ok) { loadGames(); loadVisits(); }
+  }
+
+  // Icon ke 256x256 e choto kore
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file);
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const s = Math.min(bmp.width, bmp.height);
+    c.getContext("2d").drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, 256, 256);
+    return c.toDataURL("image/webp", 0.85);
+  }
+
+  function setIcon(src) {
+    icon = src;
+    $("#preview").src = src;
+    $("#preview").hidden = !src;
+  }
+
+  $("#iconFile").onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try { setIcon(await shrink(f)); } catch { toast("Ei image ta porte parlam na", true); }
+  };
+
+  $("#codeFile").onchange = async e => {
+    const f = e.target.files[0];
+    if (f) $("#code").value = await f.text();
+  };
+
+  $("#catSelect").onchange = () => { $("#catNew").hidden = $("#catSelect").value !== "__new"; };
+
+  function setCategory(c) {
+    const s = $("#catSelect");
+    if (c && ![...s.options].some(o => o.value === c)) s.add(new Option(c, c), s.options[s.options.length - 1]);
+    s.value = c || s.options[0].value;
+    $("#catNew").hidden = true;
+  }
+
+  function reset() {
+    editId = null;
+    $("#form").reset();
+    setIcon("");
+    $("#catNew").hidden = true;
+    $("#formTitle").textContent = "Notun Game";
+    $("#postBtn").textContent = "Post";
+    $("#cancel").hidden = true;
+  }
+  $("#cancel").onclick = reset;
+
+  $("#form").onsubmit = async e => {
+    e.preventDefault();
+    const sel = $("#catSelect").value;
+    const game = {
+      name: $("#gname").value.trim(),
+      category: sel === "__new" ? $("#catNew").value.trim() : sel,
+      code: $("#code").value,
+      icon
+    };
+    if (!game.name || !game.category || !game.code.trim()) return toast("Name, category ar code dorkar", true);
+    if (!icon) return toast("Icon attach korun", true);
+    $("#postBtn").disabled = true;
+    try {
+      await DB.saveGame(game, editId);
+      toast(editId ? "Update hoyeche" : "Post hoyeche");
+      reset();
+      await loadGames();
+    } catch (err) {
+      fail(err.name === "QuotaExceededError" ? new Error("Demo storage full. Supabase connect korun") : err);
+    } finally { $("#postBtn").disabled = false; }
+  };
+
+  async function loadGames() {
+    try {
+      const games = await DB.listGames();
+      $("#gameCount").textContent = games.length;
+      const box = $("#gameList");
+      box.replaceChildren();
+      games.forEach(g => {
+        setCategoryOption(g.category);
+        const row = el("div", "row");
+        const img = el("img"); img.src = g.icon; img.alt = "";
+        const info = el("div", "grow");
+        info.append(el("strong", null, g.name), el("small", null, g.category));
+        const edit = el("button", "btn small", "Edit");
+        edit.onclick = async () => {
+          try {
+            const full = await DB.getGame(g.id);
+            editId = g.id;
+            $("#gname").value = full.name;
+            $("#code").value = full.code;
+            setCategory(full.category);
+            setIcon(full.icon);
+            $("#formTitle").textContent = "Edit: " + full.name;
+            $("#postBtn").textContent = "Update";
+            $("#cancel").hidden = false;
+            $("#form").scrollIntoView({ behavior: "smooth" });
+          } catch (err) { fail(err); }
+        };
+        const del = el("button", "btn small danger", "Delete");
+        del.onclick = async () => {
+          if (!confirm('"' + g.name + '" delete korben?')) return;
+          try {
+            await DB.deleteGame(g.id);
+            if (editId === g.id) reset();
+            toast("Delete hoyeche");
+            loadGames();
+          } catch (err) { fail(err); }
+        };
+        row.append(img, info, edit, del);
+        box.append(row);
+      });
+      if (!games.length) box.append(el("p", "muted", "Ekhono kono game nai"));
+    } catch (err) { fail(err); }
+  }
+
+  function setCategoryOption(c) {
+    const s = $("#catSelect");
+    if (![...s.options].some(o => o.value === c)) s.add(new Option(c, c), s.options[s.options.length - 1]);
+  }
+
+  async function loadVisits() {
+    try {
+      const visits = await DB.listVisits();
+      $("#visitCount").textContent = visits.length;
+      $("#countryCount").textContent = new Set(visits.map(v => v.country).filter(Boolean)).size;
+      const box = $("#visitList");
+      box.replaceChildren();
+      visits.forEach(v => {
+        const row = el("button", "row user");
+        const info = el("div", "grow");
+        info.append(el("strong", null, v.name || "Guest"), el("small", null, (v.country || "Unknown") + " · " + new Date(v.last_seen).toLocaleString()));
+        row.append(info, el("span", "muted", "›"));
+        row.onclick = () => details(v);
+        box.append(row);
+      });
+      if (!visits.length) box.append(el("p", "muted", "Ekhono kono visitor nai"));
+    } catch (err) { fail(err); }
+  }
+
+  function details(v) {
+    const i = v.info || {};
+    const data = {
+      "Name": v.name, "IP": v.ip, "Country": v.country, "City": v.city, "ISP": i.isp,
+      "User-Agent": v.user_agent, "Screen": i.screen, "Language": i.language, "Timezone": i.timezone,
+      "Referrer": i.referrer,
+      "First visit": new Date(v.created_at).toLocaleString(),
+      "Last seen": new Date(v.last_seen).toLocaleString()
+    };
+    const dl = $("#detailList");
+    dl.replaceChildren();
+    Object.entries(data).forEach(([k, val]) => dl.append(el("dt", null, k), el("dd", null, val || "-")));
+    $("#details").hidden = false;
+  }
+
+  $("#closeDetails").onclick = () => ($("#details").hidden = true);
+  $("#refresh").onclick = loadVisits;
+  $("#clearLogs").onclick = async () => {
+    if (!confirm("Sob visitor log muche felben?")) return;
+    try { await DB.clearVisits(); loadVisits(); } catch (err) { fail(err); }
+  };
+  $("#loginForm").onsubmit = async e => {
+    e.preventDefault();
+    try {
+      await DB.login($("#email").value.trim(), $("#pass").value);
+      $("#pass").value = "";
+      show();
+    } catch (err) { toast(err.message, true); }
+  };
+  $("#logout").onclick = () => { DB.logout(); show(); };
+
+  $("#demoNote").hidden = !DB.demo;
+  show();
+})();
+</script>
+</body>
+</html>
