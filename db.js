@@ -1,8 +1,8 @@
 // Supabase > Project Settings > API theke ei duita boshan.
 // Khali rakhle DEMO MODE: data shudhu apnar nijer browser e thakbe.
 window.RJ_CONFIG = {
-  SUPABASE_URL: "",       // https://xxxx.supabase.co
-  SUPABASE_ANON_KEY: ""   // anon / publishable key (service_role key KOKHONO na)
+  SUPABASE_URL: "https://djyqvflyiidlujwtdmjb.supabase.co",       // https://xxxx.supabase.co
+  SUPABASE_ANON_KEY: "sb_publishable__dV27BgEHqglEqzqCtQ7Fg_Bg7J5FqR"   // anon / publishable key (service_role key KOKHONO na)
 };
 
 /* RJ Game Store - Copyright (c) 2026 RJ Game Store. All rights reserved. */
